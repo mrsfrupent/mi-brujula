@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mi brújula</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi brújula"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#fff3ef"><meta name="claude:search" content="App personal de autoconocimiento para dejar de buscar validación externa. Se registra cuándo se busca aprobación, de quién y por qué, se hace una pausa guiada de cinco minutos, se proponen pequeños retos de valentía y se guarda una biblioteca de fortalezas y logros. Parecido a un diario de emociones o una app de bienestar, con aspecto de móvil."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light;--bg:#fff3ef;--surface:rgba(255,255,255,.68);--ink:#2a1630;--muted:#7a5d76;--accent:#ec5b52;--accent2:#a3519a;--soft:rgba(236,91,82,.12);--line:rgba(163,81,154,.18);--nav:rgba(255,243,239,.78);--grad:linear-gradient(120deg,var(--accent),var(--accent2));--sosbg:linear-gradient(135deg,#f26a5e,#a3519a);--sosink:#fff;--sosmut:rgba(255,255,255,.88);--r:28px;--sh:0 10px 30px rgba(163,81,154,.12);--fh:'Outfit',system-ui,sans-serif;--fb:'DM Sans',system-ui,sans-serif;--hw:700}
+.card{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.sos{background:var(--sosbg)}
+.sos .btn.primary{background:#fff;color:#a3519a}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.6;animation:fl 16s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:70vw;height:70vw;max-width:440px;max-height:440px;background:#ff9e8f;top:-12%;left:-20%}
+.blobs i:nth-child(2){width:60vw;height:60vw;max-width:380px;max-height:380px;background:#e3a3d6;top:35%;right:-25%;animation-duration:20s;animation-delay:-6s}
+.blobs i:nth-child(3){width:55vw;height:55vw;max-width:340px;max-height:340px;background:#ffd1a8;bottom:-15%;left:10%;animation-duration:24s;animation-delay:-12s}
+@keyframes fl{to{transform:translate(10vw,8vh) scale(1.2) rotate(25deg)}}
+.rosa .needle{transform-origin:60px 60px;animation:sw 3.5s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.hero h1{letter-spacing:-.02em}
+
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 120px}
+h1,h2,h3{font-family:var(--fh);line-height:1.08;margin:0;font-weight:var(--hw)}
+h1{font-size:clamp(34px,9vw,46px)}h2{font-size:23px}h3{font-size:19px;line-height:1.25}
+p{margin:0}.muted{color:var(--muted)}.sm{font-size:13px}.cap::first-letter{text-transform:uppercase}
+.mt{margin-top:14px}.lbl{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.lead{font-size:18px;margin:10px 0 18px;color:var(--muted)}
+.ttl{font-size:clamp(32px,8vw,40px);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:14px;box-shadow:var(--sh)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.nowrap{flex-wrap:nowrap}.row.nowrap input{flex:1}
+.between{justify-content:space-between}.center{justify-content:center}.col{display:grid;gap:10px}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--grad);color:#fff;border-color:transparent}
+.btn.soft{background:var(--soft);border-color:transparent}
+.btn.big{width:100%;min-height:56px;font-size:17px;margin-top:16px}
+.btn.sm{min-height:44px;font-size:14px;padding:0 14px}
+.btn:active,.chip:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.chip .n{opacity:.7;font-size:13px;margin-left:2px}
+label.f{display:block;font-weight:700;margin:22px 0 8px}
+.sv{color:var(--accent);font-weight:700}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--accent);height:40px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{flex:1;min-height:46px;border:0;border-radius:999px;background:none;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:center;padding:12px 0 8px}
+.rosa{width:112px;height:112px}
+.frase{font-family:var(--fh);font-size:20px;line-height:1.35;margin-top:12px;color:var(--ink)}
+.sos{background:var(--sosbg);border-color:transparent}
+.sos h2{color:var(--sosink)}.sos .muted{color:var(--sosmut);margin-top:6px}
+.reto{margin-top:2px}.ok{margin-top:12px;color:var(--accent2);font-weight:700}
+.exb{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:var(--muted);background:var(--soft);border-radius:18px;padding:10px 12px 10px 16px;margin-bottom:8px}
+.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.x{min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:24px;cursor:pointer;border-radius:50%}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats .card{margin-top:0}
+.stat b{display:block;font-family:var(--fh);font-size:44px;line-height:1;color:var(--accent);font-weight:var(--hw)}.stat span{font-size:14px;color:var(--muted)}
+.bars{margin:10px 0 6px}
+.bars .b{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.bars .b b{text-align:right}
+.bars .t{height:3px;border-radius:2px;background:var(--soft)}.bars .t i{display:block;position:relative;height:3px;background:var(--grad);border-radius:2px}
+.bars .t i::after{content:'';position:absolute;right:-6px;top:-4.5px;width:12px;height:12px;border-radius:50%;background:var(--accent2)}
+.ch{display:block;width:100%;margin-top:10px;overflow:visible}.gl{stroke:var(--line);stroke-width:1}.tk{font-size:11px;fill:var(--muted)}.el{font-size:13px;font-weight:700}
+.stat b.b2{color:var(--accent2)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);z-index:5}
+nav button{flex:1;max-width:130px;font:inherit;font-size:12px;font-weight:700;background:none;border:0;color:var(--muted);padding:10px 4px 8px;min-height:62px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+nav button[aria-current=page]{color:var(--accent)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;display:none}
+.overlay.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.overlay h1{font-size:clamp(32px,8vw,42px);margin-top:6px}
+.quote .q{font-family:var(--fh);font-size:24px;line-height:1.3}
+.timer{font-family:var(--fh);font-size:84px;text-align:center;margin:18px 0 10px;font-variant-numeric:tabular-nums}
+.prog{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.prog i{display:block;height:100%;background:var(--grad);transition:width 1s linear}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;opacity:0;transition:.3s;pointer-events:none;width:max-content;max-width:88vw;z-index:20;font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+:root,:root[data-theme=dark]{color-scheme:light}
+</style></head><body><div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><main class="wrap" id="view"><h1>Mi brújula</h1></main>
+<div class="overlay" id="pausa" role="dialog" aria-label="Pausa"><div class="wrap"><div class="row between"><span class="lbl">Pausa</span><button class="x" data-a="pClose" aria-label="Cerrar">×</button></div><div id="pbody"></div></div></div>
+<nav aria-label="Secciones">
+<button data-a="go" data-v="hoy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 4-4 2 2-4z"/></svg>Hoy</button>
+<button data-a="go" data-v="reg"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>
+<button data-a="go" data-v="lib"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.5-1 2 15-3.5 1z"/></svg>Biblioteca</button>
+<button data-a="go" data-v="pat"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Patrones</button>
+</nav><div class="toast" id="toast" role="status"></div>
+<script>{
+const K='brujula-v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const today=()=>dkey(Date.now());
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const $=s=>document.querySelector(s);
+
+const TEMAS=['Mi cuerpo','Mi trabajo','Una decisión','La relación','Mi valía','Otro'];
+const DEBAJO=['Miedo a no ser suficiente','Miedo al rechazo','Miedo a perder la conexión','No lo sé todavía'];
+const RETOS=['Di tu opinión primero, antes de saber la de los demás','Elige tú el plan o la película sin consultar','Prueba un plato que nunca hayas comido','Vuelve a casa por un camino diferente','Di que no a algo pequeño que no te apetezca','Envía un mensaje sin revisarlo tres veces','Pide exactamente lo que quieres en un bar o una tienda','Vístete pensando solo en cómo quieres sentirte','Comparte algo que te gusta aunque no sea lo habitual','Toma una decisión pequeña en menos de un minuto'];
+const DESV=['Cambia el orden de tu rutina de mañana','Desayuna en otro sitio de la casa','Deja una tarea habitual para más tarde, a propósito','Escucha música que no sueles poner','Sal a caminar diez minutos sin destino','Cambia de sitio en la mesa o en el sofá'];
+const FRASES=['Hoy no tienes que ganarte nada.','Darte cuenta ya es un cambio.','Tu sí y tu no merecen el mismo respeto.','Puedes decepcionar a alguien y seguir siendo buena persona.','Lo que sientes es información, no un fallo.','Estás conociendo a alguien nuevo: a ti.','No hace falta que sea perfecto, solo que sea tuyo.'];
+const LIBS=[['fort','Fortalezas','Lo que aprecio de mí'],['logro','Logros','Pequeños y grandes, celebrados'],['conf','Me atreví','Riesgos que salieron bien'],['gusto','Me gusta','Lo que voy descubriendo de verdad']];
+const PH={fort:'Algo que aprecio de mí…',logro:'Hoy he conseguido…',conf:'Me arriesgué a… y salió…',gusto:'Descubrí que me gusta…'};
+const CARAS=['Muy mal','Mal','Regular','Bien','Muy bien'];
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const ROSA='<svg class="rosa" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--soft)"/><circle cx="60" cy="60" r="42" fill="none" stroke="var(--line)" stroke-width="2"/><g class="needle"><path d="M60 12 L70 60 L60 108 L50 60Z" fill="var(--accent)"/><path d="M60 60 L70 60 L60 108 L50 60Z" fill="var(--accent2)"/></g><circle cx="60" cy="60" r="6" fill="var(--surface)"/></svg>';
+
+const EJ=[
+[0,'inv','','','',3,4,'Elegí la película sin preguntar si le parecía bien. Me sentí ligera.'],
+[1,'val','Pareja','La relación','Miedo a perder la conexión',2,3,'Llegó serio a casa'],
+[2,'inv','','','',2,4,'Dije que no a un plan que no me apetecía.'],
+[3,'val','Jefa','Mi trabajo','Miedo a no ser suficiente',2,2,'Entregué un informe'],
+[4,'inv','','','',3,4,'Envié un mensaje sin revisarlo tres veces.'],
+[5,'val','Amiga','Mi cuerpo','Miedo al rechazo',3,3,'Foto antes de salir'],
+[6,'val','Pareja','Una decisión','Miedo a perder la conexión',2,3,'Elegir el plan del finde'],
+[7,'inv','','','',2,3,'Fui a entrenar aunque nadie más iba.'],
+[8,'val','Madre','Mi valía','Miedo a no ser suficiente',2,2,'Comentario sobre mi trabajo'],
+[9,'val','Pareja','La relación','Miedo al rechazo',1,2,'No contestaba mensajes'],
+[10,'val','Jefa','Mi trabajo','Miedo a no ser suficiente',2,3,'Reunión de equipo'],
+[11,'val','Amiga','Una decisión','No lo sé todavía',3,3,'Qué ponerme'],
+[11,'val','Pareja','Mi cuerpo','Miedo al rechazo',2,2,'Antes de salir a cenar'],
+[12,'val','Madre','Una decisión','Miedo a no ser suficiente',2,2,'Llamada del domingo'],
+[13,'val','Pareja','La relación','Miedo a perder la conexión',1,2,'Discusión pequeña']];
+function seed(){const n=Date.now(),d=864e5;return{v:2,ex:true,personas:['Pareja','Madre','Jefa','Amiga'],reto:null,
+regs:EJ.map(([a,tipo,persona,tema,debajo,antes,despues,txt])=>({id:uid(),t:n-a*d-3600e3,tipo,persona,tema,debajo,antes,despues,disp:tipo==='val'?txt:'',nota:tipo==='inv'?txt:'',ex:1})),
+lib:{fort:[{id:uid(),txt:'Soy constante cuando algo me importa',t:n,ex:1}],logro:[{id:uid(),txt:'Hoy he puesto un límite sin pedir perdón',t:n,ex:1}],conf:[{id:uid(),txt:'Seguí entrenando aunque a mi pareja de entonces no le gustara, y me sentí plena',t:n,ex:1}],gusto:[{id:uid(),txt:'Bailar sola en mi habitación',t:n,ex:1}]}}}
+
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.lib||(S.ex&&S.v!==2&&S.regs.every(r=>r.ex)))S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+save();
+
+let V='hoy',F=null,libTab='fort',exArm=false,P={},rango=14;
+const newF=()=>{F={tipo:'val',persona:'',tema:'',disp:'',debajo:'',antes:3,despues:3,nota:''}};
+newF();
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2800)}
+
+function go(v){V=v;exArm=false;document.querySelectorAll('nav button').forEach(n=>n.dataset.v===v?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));render();window.scrollTo(0,0)}
+
+function render(){
+ const ex=S.ex?`<div class="exb"><span>Hay datos de ejemplo para que veas cómo funciona.</span><button class="btn soft sm" data-a="clearEx">${exArm?'¿Seguro? Toca otra vez':'Empezar de cero'}</button></div>`:'';
+ $('#view').innerHTML=ex+({hoy,reg,lib,pat})[V]();
+ if(V==='pat')draw();
+}
+
+function hoy(){
+ if(!S.reto||S.reto.d!==today()){S.reto={d:today(),r:pick(RETOS),v:pick(DESV),done:false,fr:pick(FRASES)};save()}
+ const R=S.reto,n=S.regs.filter(r=>dkey(r.t)===today()).length;
+ const fecha=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ return `<header class="hero"><div><p class="muted cap">${fecha}</p><h1>Hola, Andrea</h1><p class="frase">${esc(R.fr)}</p></div>${ROSA}</header>
+ <div class="card sos"><h2>¿Necesitas que alguien te confirme algo?</h2><p class="muted">Antes de preguntar, regálate cinco minutos contigo.</p><button class="btn primary big" data-a="pausa">Hacer una pausa</button></div>
+ <div class="card"><p class="lbl">Valentía de hoy</p><h3 class="reto">${esc(R.r)}</h3>${R.done?`<p class="ok">Hecho. Está guardado en «Me atreví».</p>`:`<div class="row mt"><button class="btn primary" data-a="retoOk">Lo he hecho</button><button class="btn" data-a="retoOtro">Otra idea</button></div><div id="retoF" hidden><label class="f" for="retoTxt">¿Cómo te has sentido?</label><textarea id="retoTxt" placeholder="Me sentí…"></textarea><button class="btn primary mt" data-a="retoSave">Guardar</button></div>`}</div>
+ <div class="card"><p class="lbl">Flexibilidad</p><h3 class="reto">${esc(R.v)}</h3><div class="row mt"><button class="btn soft" data-a="desvOtro">Otra</button></div></div>
+ <div class="card row between"><div><p class="lbl">Hoy</p><h3>${n?`Te has dado cuenta ${n} ${n>1?'veces':'vez'}`:'Aún sin registros'}</h3></div><button class="btn soft" data-a="go" data-v="reg">Registrar</button></div>`;
+}
+
+const chips=(k,arr)=>`<div class="chips">${arr.map(x=>`<button class="chip" data-a="set" data-k="${k}" data-val="${esc(x)}" aria-pressed="${F[k]===x}">${esc(x)}</button>`).join('')}</div>`;
+const slider=(k,l)=>`<label class="f" for="s-${k}">${l}: <span class="sv" id="v-${k}">${CARAS[F[k]-1]}</span></label><input type="range" id="s-${k}" min="1" max="5" step="1" value="${F[k]}" data-k="${k}"><div class="scale"><span>Muy mal</span><span>Muy bien</span></div>`;
+
+function reg(){
+ const v=F.tipo==='val';
+ return `<h1 class="ttl">Registrar</h1><p class="muted">Sin juicio. Solo observar.</p>
+ <div class="seg mt" role="group" aria-label="Tipo de registro"><button data-a="tipo" data-val="val" aria-pressed="${v}">Busqué validación</button><button data-a="tipo" data-val="inv" aria-pressed="${!v}">No la busqué</button></div>
+ <div class="card">${v?`
+ <label class="f">¿A quién?</label>${chips('persona',S.personas)}<div class="row mt nowrap"><input type="text" id="np" placeholder="Añadir persona"><button class="btn soft" data-a="addP">Añadir</button></div>
+ <label class="f">¿Sobre qué?</label>${chips('tema',TEMAS)}
+ <label class="f" for="disp">¿Qué lo ha disparado?</label><input type="text" id="disp" data-k="disp" value="${esc(F.disp)}" placeholder="Opcional">
+ <label class="f">¿Qué hay debajo?</label>${chips('debajo',DEBAJO)}
+ ${slider('antes','Antes')}${slider('despues','Después')}
+ <label class="f" for="nota">Nota</label><textarea id="nota" data-k="nota" placeholder="Opcional">${esc(F.nota)}</textarea>`:`
+ <label class="f" for="nota">¿Qué hiciste distinto?</label><textarea id="nota" data-k="nota" placeholder="Hoy no pedí confirmación cuando…">${esc(F.nota)}</textarea>
+ ${slider('antes','Cómo estaba antes')}${slider('despues','Cómo me sentí después')}`}
+ <button class="btn primary big mt" data-a="saveReg">Guardar</button></div>`;
+}
+
+function lib(){
+ const [k,t,d]=LIBS.find(l=>l[0]===libTab),L=S.lib[k];
+ return `<h1 class="ttl">Mi biblioteca</h1><p class="muted">Tus fuentes internas de validación.</p>
+ <div class="chips mt">${LIBS.map(l=>`<button class="chip" data-a="libTab" data-val="${l[0]}" aria-pressed="${l[0]===libTab}">${l[1]} <span class="n">${S.lib[l[0]].length}</span></button>`).join('')}</div>
+ <div class="card"><h2>${t}</h2><p class="muted">${d}</p><div class="row mt nowrap"><input type="text" id="libIn" placeholder="${PH[k]}"><button class="btn primary" data-a="addLib">Añadir</button></div>
+ <div class="mt">${L.length?L.map(i=>`<div class="item"><div><p>${esc(i.txt)}</p><p class="muted sm">${new Date(i.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}${i.ex?' · ejemplo':''}</p></div><button class="x" data-a="delLib" data-id="${i.id}" aria-label="Borrar">×</button></div>`).join(''):`<p class="muted">Todavía vacío. Empieza por algo pequeño.</p>`}</div></div>`;
+}
+
+function pat(){
+ const d0=Date.now()-rango*864e5,R=S.regs.filter(r=>r.t>=d0),val=R.filter(r=>r.tipo==='val'),inv=R.filter(r=>r.tipo==='inv');
+ const cnt=(a,f)=>{const m={};a.forEach(r=>{const k=f(r);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((x,y)=>y[1]-x[1])};
+ const bars=(title,e)=>{const mx=Math.max(1,...e.map(x=>x[1]));return `<div class="card"><h3>${title}</h3>${e.length?`<div class="bars">${e.map(([k,n])=>`<div class="b"><span>${esc(k)}</span><span class="t"><i style="width:${n/mx*100}%"></i></span><b>${n}</b></div>`).join('')}</div>`:'<p class="muted">Sin datos todavía.</p>'}</div>`};
+ const hist=[...S.regs].sort((a,b)=>b.t-a.t).slice(0,30);
+ return `<h1 class="ttl">Patrones</h1>
+ <div class="seg mt" role="group" aria-label="Periodo">${[7,14,30].map(n=>`<button data-a="rango" data-val="${n}" aria-pressed="${rango===n}">${n} días</button>`).join('')}</div>
+ <div class="stats mt"><div class="card stat"><b class="b2">${val.length}</b><span>veces busqué validación</span></div><div class="card stat"><b>${inv.length}</b><span>veces no la busqué</span></div></div>
+ <div class="card"><h3>¿Cuántas veces cada día?</h3><p class="muted sm">Buscar validación frente a sostenerlo tú (media de varios días, para ver la tendencia).</p><svg class="ch" id="ch1" role="img" aria-label="Veces al día que busqué y que no busqué validación"></svg></div>
+ <div class="card"><h3>¿Cómo me quedo después?</h3><p class="muted sm">Cómo te sentiste después, de media cada día.</p><svg class="ch" id="ch2" role="img" aria-label="Cómo me sentí después, buscando validación y sin buscarla"></svg></div>
+ ${bars('¿A quién se la pido?',cnt(val,r=>r.persona))}${bars('¿Sobre qué?',cnt(val,r=>r.tema))}${bars('¿Qué hay debajo?',cnt(val,r=>r.debajo))}${bars('¿Qué días de la semana?',cnt(R,r=>DIAS[new Date(r.t).getDay()]))}
+ <div class="card"><h3>Historial</h3>${hist.length?hist.map(r=>`<div class="item"><div><p class="muted sm">${new Date(r.t).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})} · ${r.tipo==='val'?'Busqué validación':'No la busqué'}${r.ex?' · ejemplo':''}</p><p>${r.tipo==='val'?esc([r.persona,r.tema].filter(Boolean).join(' · ')||'Sin detalles'):''}${r.disp?`<br><span class="muted">${esc(r.disp)}</span>`:''}${r.nota?`<br>${esc(r.nota)}`:''}</p>${r.antes!=null?`<p class="muted sm">${CARAS[r.antes-1]} → ${CARAS[r.despues-1]}</p>`:''}</div><button class="x" data-a="delReg" data-id="${r.id}" aria-label="Borrar">×</button></div>`).join(''):'<p class="muted">Nada todavía.</p>'}</div>`;
+}
+
+function chart(sel,days,sets,lo,hi,fmt,ticks){
+ const svg=$(sel);if(!svg)return;
+ const W=svg.clientWidth||320,H=200,L=2,Rt=92,T=18,B=26,pw=W-L-Rt,ph=H-T-B,n=days.length;
+ const X=i=>L+(n<2?0:i/(n-1))*pw,Y=v=>T+ph-(v-lo)/(hi-lo)*ph;
+ let h='';
+ ticks.forEach(t=>{const y=Y(t);h+=`<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" class="gl"/><text x="${L}" y="${y-5}" class="tk">${esc(fmt(t))}</text>`});
+ [0,Math.floor((n-1)/2),n-1].forEach((i,j)=>{const[,m,d]=days[i].split('-');h+=`<text x="${X(i)}" y="${H-6}" class="tk" text-anchor="${['start','middle','end'][j]}">${+d}/${+m}</text>`});
+ const ends=[];
+ sets.forEach(s=>{const pts=s.v.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);if(!pts.length)return;
+  const cy=y=>Math.min(T+ph,Math.max(T,y)).toFixed(1);let d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${cy(p1[1]+(p2[1]-p0[1])/6)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${cy(p2[1]-(p3[1]-p1[1])/6)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+  h+=`<path d="${d}" style="fill:none;stroke:${s.c};stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>`;
+  if(s.dots)pts.forEach(p=>{h+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${n>20?2.5:3.5}" style="fill:${s.c}"/>`});else{const lp=pts[pts.length-1];h+=`<circle cx="${lp[0].toFixed(1)}" cy="${lp[1].toFixed(1)}" r="4.5" style="fill:${s.c}"/>`}
+  const lp=pts[pts.length-1];ends.push({y:lp[1],n:s.n,c:s.c})});
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
+ ends.forEach(e=>{h+=`<text x="${L+pw+10}" y="${(e.y+4).toFixed(1)}" class="el" style="fill:${e.c}">${esc(e.n)}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=h;
+}
+function draw(){
+ const days=[];for(let i=rango-1;i>=0;i--)days.push(dkey(Date.now()-i*864e5));
+ const by=f=>days.map(dk=>S.regs.filter(r=>dkey(r.t)===dk&&f(r)));
+ const Vd=by(r=>r.tipo==='val'),Id=by(r=>r.tipo==='inv');
+ const av=a=>{a=a.filter(r=>r.despues!=null);return a.length?a.reduce((s,r)=>s+r.despues,0)/a.length:null};
+ const A='var(--accent2)',B='var(--accent)';
+ const k=rango>14?5:3;
+ const roll=a=>a.map((_,i)=>{const w=a.slice(Math.max(0,i-k+1),i+1);return w.reduce((x,y)=>x+y,0)/w.length});
+ const c1=[{n:'Buscándola',c:A,v:roll(Vd.map(a=>a.length))},{n:'Sin buscarla',c:B,v:roll(Id.map(a=>a.length))}];
+ const mx=Math.max(1,Math.ceil(Math.max(...c1.flatMap(s=>s.v))));
+ chart('#ch1',days,c1,0,mx,v=>(Number.isInteger(v)?v:v.toFixed(1))+' al día',[0,mx/2,mx]);
+ chart('#ch2',days,[{n:'Buscándola',c:A,v:Vd.map(av),dots:1},{n:'Sin buscarla',c:B,v:Id.map(av),dots:1}],1,5,v=>CARAS[v-1],[1,3,5]);
+}
+let lastW=0;const ro=new ResizeObserver(()=>{const w=$('#view').clientWidth;if(w!==lastW){lastW=w;if(V==='pat')draw()}});ro.observe($('#view'));
+
+const mmss=s=>Math.floor(s/60)+':'+pad(s%60);
+const allLib=()=>LIBS.flatMap(([k,t])=>S.lib[k].map(i=>({...i,cat:t})));
+function openP(){P={step:1,need:'',item:null,left:300,int:null};$('#pausa').classList.add('on');document.body.style.overflow='hidden';rp()}
+function closeP(){clearInterval(P.int);P.int=null;$('#pausa').classList.remove('on');document.body.style.overflow=''}
+function rp(){
+ let h='';
+ if(P.step===1)h=`<p class="lbl">1 de 4</p><h1>Respira. Estás a salvo.</h1><p class="lead">¿Qué necesitas escuchar ahora mismo?</p><textarea id="need" placeholder="Necesito escuchar que…">${esc(P.need)}</textarea><button class="btn primary big mt" data-a="p2">Seguir</button>`;
+ if(P.step===2){const L=allLib();if(!P.item&&L.length)P.item=pick(L);h=`<p class="lbl">2 de 4</p><h1>Esto también es verdad</h1>${P.item?`<div class="card quote"><p class="lbl">${esc(P.item.cat)}</p><p class="q">${esc(P.item.txt)}</p></div><button class="btn soft mt" data-a="pOtro">Otra</button>`:`<p class="lead">Tu biblioteca aún está vacía. Cuando la llenes, aparecerá aquí.</p>`}<button class="btn primary big mt" data-a="p3">Seguir</button>`}
+ if(P.step===3)h=`<p class="lbl">3 de 4</p><h1>Cinco minutos contigo</h1><p class="lead">No tienes que hacer nada. Solo esperar y notar cómo cambia la urgencia.</p><div class="timer" id="tm">${mmss(P.left)}</div><div class="prog"><i id="pg" style="width:${(300-P.left)/3}%"></i></div><div class="row mt center"><button class="btn primary" data-a="pStart" id="pS">${P.int?'En marcha…':'Empezar'}</button><button class="btn" data-a="p4">Saltar</button></div>`;
+ if(P.step===4)h=`<p class="lbl">4 de 4</p><h1>¿Sigues necesitándolo?</h1><p class="lead">Las dos respuestas están bien.</p><div class="col mt"><button class="btn primary big" data-a="pNo">No, ya no lo necesito</button><button class="btn big" data-a="pSi">Sí, voy a preguntar</button></div>`;
+ if(P.step===5)h=`<h1>Lo has sostenido tú.</h1><p class="lead">Lo he guardado en tu diario de inversión.</p><button class="btn primary big mt" data-a="pClose">Volver</button>`;
+ if(P.step===6)h=`<h1>Está bien pedir.</h1><p class="lead">Hazlo desde la calma, no desde la urgencia. Después, si quieres, regístralo.</p><div class="col mt"><button class="btn primary big" data-a="pReg">Registrarlo</button><button class="btn big" data-a="pClose">Volver</button></div>`;
+ $('#pbody').innerHTML=h;
+}
+
+function addLib(){const i=$('#libIn'),t=i&&i.value.trim();if(!t)return;S.lib[libTab].unshift({id:uid(),txt:t,t:Date.now()});save();render();toast(libTab==='logro'?'Celebrado. Tómate un momento para notarlo.':'Guardado en tu biblioteca.')}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,val=b.dataset.val;
+ switch(a){
+ case 'go':go(b.dataset.v);break;
+ case 'pausa':openP();break;
+ case 'retoOk':$('#retoF').hidden=false;$('#retoTxt').focus();break;
+ case 'retoOtro':S.reto.r=pick(RETOS.filter(x=>x!==S.reto.r));save();render();break;
+ case 'desvOtro':S.reto.v=pick(DESV.filter(x=>x!==S.reto.v));save();render();break;
+ case 'retoSave':{const t=$('#retoTxt').value.trim();S.lib.conf.unshift({id:uid(),txt:S.reto.r+(t?'. '+t:''),t:Date.now()});S.reto.done=true;save();render();toast('Guardado en «Me atreví».');break}
+ case 'tipo':F.tipo=val;render();break;
+ case 'set':{const k=b.dataset.k;F[k]=F[k]===val?'':val;b.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',F[k]===c.dataset.val));break}
+ case 'addP':{const t=$('#np').value.trim();if(t){if(!S.personas.includes(t))S.personas.push(t);F.persona=t;save();render()}break}
+ case 'saveReg':{const inv=F.tipo==='inv';S.regs.push({id:uid(),t:Date.now(),...F});newF();save();go('hoy');toast(inv?'Guardado. Eso que hiciste es tuyo.':'Guardado. Te has dado cuenta, y eso ya es nuevo.');break}
+ case 'libTab':libTab=val;render();break;
+ case 'rango':rango=+val;render();break;
+ case 'addLib':addLib();break;
+ case 'delLib':S.lib[libTab]=S.lib[libTab].filter(i=>i.id!==b.dataset.id);save();render();break;
+ case 'delReg':S.regs=S.regs.filter(r=>r.id!==b.dataset.id);save();render();break;
+ case 'clearEx':if(!exArm){exArm=true;render();break}S.regs=S.regs.filter(r=>!r.ex);for(const k in S.lib)S.lib[k]=S.lib[k].filter(i=>!i.ex);S.ex=false;exArm=false;save();render();toast('Listo. Ahora es todo tuyo.');break;
+ case 'p2':P.need=($('#need').value||'').trim();P.step=2;rp();break;
+ case 'pOtro':{const L=allLib().filter(i=>i.id!==(P.item&&P.item.id));if(L.length)P.item=pick(L);rp();break}
+ case 'p3':P.step=3;rp();break;
+ case 'pStart':if(P.int)break;$('#pS').textContent='En marcha…';P.int=setInterval(()=>{P.left--;const tm=$('#tm'),pg=$('#pg');if(tm)tm.textContent=mmss(P.left);if(pg)pg.style.width=(300-P.left)/3+'%';if(P.left<=0){clearInterval(P.int);P.int=null;P.step=4;rp()}},1000);break;
+ case 'p4':clearInterval(P.int);P.int=null;P.step=4;rp();break;
+ case 'pNo':S.regs.push({id:uid(),t:Date.now(),tipo:'inv',nota:'Hice una pausa y no pedí confirmación.'+(P.need?' Necesitaba escuchar: '+P.need:''),antes:null,despues:null});save();P.step=5;rp();break;
+ case 'pSi':P.step=6;rp();break;
+ case 'pReg':closeP();newF();F.nota=P.need?'Necesitaba escuchar: '+P.need:'';go('reg');break;
+ case 'pClose':closeP();render();break;
+ }});
+
+document.addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k||!F)return;if(el.type==='range'){F[k]=+el.value;const s=$('#v-'+k);if(s)s.textContent=CARAS[F[k]-1]}else F[k]=el.value});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='libIn'){e.preventDefault();addLib()}if(e.target.id==='np'){e.preventDefault();$('[data-a=addP]').click()}});
+
+go('hoy');
+}
+</script></body></html>
